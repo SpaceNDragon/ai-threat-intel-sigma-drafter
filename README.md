@@ -16,14 +16,17 @@ When a new zero-day or ransomware TTP drops, detection engineers lose valuable h
 
 ## Demo Screenshots
 
-### 1. Threat Intelligence Brief & Validated Sigma Rule (YAML)
-![Sigma Rule Drafter](screenshots/sigma-rule.png)
+### 1. CTI Brief, MITRE ATT&CK Mapping & Mitigations (`CVE-2024-3400`)
+![CTI Brief and MITRE Mapping](screenshots/cti-mitre.png)
 
-### 2. Auto-Translated Splunk SPL & Microsoft Sentinel KQL Queries
+### 2. Validated Sigma Detection Rule (YAML)
+![Validated Sigma YAML Rule](screenshots/sigma-rule.png)
+
+### 3. Auto-Translated SIEM Hunt Query (Splunk SPL & Sentinel KQL) & Exports
 ![SIEM Query Translation](screenshots/siem-queries.png)
 
-### 3. MITRE ATT&CK Mapping, IOCs & Mitigation Checklist
-![CTI Brief and Mitigations](screenshots/cti-mitre.png)
+### 4. Raw Threat Intelligence Report IOC & Artifact Extraction
+![Raw Report IOC Extraction](screenshots/raw-report-iocs.png)
 
 ## Quick Start
 
@@ -34,5 +37,17 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Add GEMINI_API_KEY (and optional OTX_API_KEY) to .env
+# Set AI_PROVIDER and add the matching API key to .env (OTX_API_KEY is optional).
 python -m streamlit run app.py
+```
+
+## Free AI provider options
+
+The app supports:
+
+- **Groq**: set `AI_PROVIDER=groq` and `GROQ_API_KEY`.
+- **OpenRouter**: set `AI_PROVIDER=openrouter` and `OPENROUTER_API_KEY`. Choose a model that is currently offered as free; model and rate-limit availability changes.
+- **Hugging Face Inference Providers**: set `AI_PROVIDER=huggingface` and `HF_API_TOKEN`.
+- **Google Gemini**: set `AI_PROVIDER=gemini` and `GEMINI_API_KEY`.
+
+Only the provider selected with `AI_PROVIDER` is used. Free tiers can have usage limits or require account/billing verification; check the provider's current terms and availability.
